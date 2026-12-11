@@ -1,0 +1,14 @@
+from pathlib import Path
+
+
+PROJECT_DIR = Path(__file__).resolve().parent
+DEFAULT_SCRIPT = PROJECT_DIR / "script.txt"
+DEFAULT_SCRIPTS_DIR = PROJECT_DIR.parent / "scripts"
+DEFAULT_OUTPUT_DIR = PROJECT_DIR / "output"
+
+DEFAULT_VOICE = "bm_fable"
+DEFAULT_SPEED = 0.9
+SLOW_SPEED = 0.8
+DEFAULT_LANGUAGE_CODE = "a"
+DEFAULT_PAUSE_MS = 300
+SAMPLE_RATE = 24_000
