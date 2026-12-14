@@ -134,3 +134,11 @@ kokoro-narrator/
 ├── tts.py
 └── requirements.txt
 ```
+
+## Background
+
+This project started as a personal tool to make voiceovers for my YouTube essays.
+
+It was designed with ChatGPT and implemented with GitHub Copilot. I was in a bit of a hurry to get a working solution, so the focus was on getting the core workflow running rather than building a perfectly engineered application.
+
+It's a small project built for my own use, shared in case someone else finds it useful. There's probably room for improvements, and that's part of the fun.
