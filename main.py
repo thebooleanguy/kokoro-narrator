@@ -155,13 +155,17 @@ def process_batch_script(
     pipeline: Any,
 ) -> tuple[bool, Any]:
     if output_path.exists():
-        print(f"Skipped {script_path.name}: {output_path.name} already exists.")
+        print(f"Skipped {script_path.name}: {output_path.name} already exists.", flush=True)
         return True, pipeline
 
     try:
         paragraphs = read_paragraphs(script_path, args.speed, SLOW_SPEED)
         if not paragraphs:
             raise ValueError("script contains no paragraphs")
+        print(
+            f"Processing {script_path.name}: {len(paragraphs)} paragraph(s).",
+            flush=True,
+        )
 
         # Stage clips and the assembled WAV together so failures leave no final output.
         with tempfile.TemporaryDirectory(
@@ -172,10 +176,19 @@ def process_batch_script(
             clip_paths = []
 
             if pipeline is None:
+                print(
+                    "Initializing Kokoro pipeline; the first load may take a while.",
+                    flush=True,
+                )
                 pipeline = create_pipeline(args.language)
 
             for index, paragraph in enumerate(paragraphs, start=1):
                 clip_path = clips_dir / f"paragraph_{index:03d}.wav"
+                print(
+                    f"Generating {script_path.name}: paragraph "
+                    f"{index}/{len(paragraphs)}...",
+                    flush=True,
+                )
                 generate_paragraph(
                     pipeline,
                     paragraph.text,
@@ -186,10 +199,11 @@ def process_batch_script(
                 clip_paths.append(clip_path)
 
             temporary_output = temporary_dir / output_path.name
+            print(f"Stitching {script_path.name}...", flush=True)
             combine_clips(clip_paths, temporary_output, args.pause)
 
             if output_path.exists():
-                print(f"Skipped {script_path.name}: {output_path.name} already exists.")
+                print(f"Skipped {script_path.name}: {output_path.name} already exists.", flush=True)
                 return True, pipeline
             try:
                 os.link(temporary_output, output_path)
@@ -197,7 +211,7 @@ def process_batch_script(
                 print(f"Skipped {script_path.name}: {output_path.name} already exists.")
                 return True, pipeline
 
-        print(f"Processed {script_path.name} -> {output_path.name}")
+        print(f"Processed {script_path.name} -> {output_path.name}", flush=True)
         return True, pipeline
     except Exception as error:
         print(f"Failed {script_path.name}: {error}", file=sys.stderr)

@@ -3,6 +3,8 @@ import tempfile
 import types
 import unittest
 from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -96,6 +98,30 @@ class BatchProcessingTests(unittest.TestCase):
             [0.9, 0.8, 0.9],
         )
         self.assertEqual(combine_clips.call_args.args[2], 300)
+
+    def test_batch_prints_progress_before_generation(self):
+        (self.scripts_dir / "progress.txt").write_text(
+            "First paragraph.\n\nSecond paragraph.", encoding="utf-8"
+        )
+
+        def combine(_clip_paths, output_path, _pause):
+            output_path.write_bytes(b"complete audio")
+
+        output = StringIO()
+        with (
+            patch.object(main, "create_pipeline", return_value=object()),
+            patch.object(main, "generate_paragraph"),
+            patch.object(main, "combine_clips", side_effect=combine),
+            redirect_stdout(output),
+        ):
+            self.assertEqual(main.run_batch(self.args), 0)
+
+        messages = output.getvalue()
+        self.assertIn("Processing progress.txt: 2 paragraph(s).", messages)
+        self.assertIn("Initializing Kokoro pipeline", messages)
+        self.assertIn("Generating progress.txt: paragraph 1/2", messages)
+        self.assertIn("Generating progress.txt: paragraph 2/2", messages)
+        self.assertIn("Stitching progress.txt", messages)
 
     def test_empty_scripts_directory_exits_cleanly(self):
         self.assertEqual(main.run_batch(self.args), 0)

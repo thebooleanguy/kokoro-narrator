@@ -13,9 +13,9 @@ Kokoro Narrator turns plain-text scripts into WAV voiceovers using the local Kok
 ## Requirements
 
 - Python 3.11
-- `kokoro`, `torch`, and `soundfile`
+- `kokoro`, `numpy`, `soundfile`, and `torch`
 
-The project does not currently include a `requirements.txt` or other dependency manifest. The application does not explicitly require a GPU; CPU execution is supported when using a CPU-capable PyTorch installation.
+The application does not explicitly require a GPU; CPU execution is supported when using a CPU-capable PyTorch installation.
 
 Kokoro may need to download model or voice assets the first time the pipeline is initialized. Those assets are cached locally by the installed Kokoro stack; no external TTS service is used.
 
@@ -31,13 +31,11 @@ An SSD and sufficient RAM are recommended for a smoother overall experience, esp
 
 ## Installation
 
-From the repository directory, create and activate a virtual environment, then install the packages imported by the application:
+From the repository directory, create and activate a virtual environment:
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install kokoro torch soundfile
 ```
 
 On macOS or Linux, create and activate the environment with:
@@ -47,7 +45,14 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
-Then run the same `pip install` commands. If you need a specific CPU-only PyTorch build, use the installation command recommended by the official PyTorch selector for your platform.
+After activating the environment, install the project dependencies:
+
+```sh
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+If you need a specific CPU-only PyTorch build, use the installation command recommended by the official PyTorch selector for your platform.
 
 ## Usage
 
@@ -127,4 +132,5 @@ kokoro-narrator/
 ├── main.py
 ├── text_processing.py
 ├── tts.py
+└── requirements.txt
 ```
