@@ -3,7 +3,7 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_SCRIPT = PROJECT_DIR / "script.txt"
-DEFAULT_SCRIPTS_DIR = PROJECT_DIR.parent / "scripts"
+DEFAULT_SCRIPTS_DIR = PROJECT_DIR / "scripts"
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "output"
 
 DEFAULT_VOICE = "bm_fable"

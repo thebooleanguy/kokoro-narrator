@@ -54,10 +54,10 @@ Then run the same `pip install` commands. If you need a specific CPU-only PyTorc
 Place one or more `.txt` files in `scripts/`. From the repository directory, run:
 
 ```sh
-python main.py --scripts-dir scripts
+python main.py
 ```
 
-The repository includes a `scripts/` directory with example inputs. For a first run, Kokoro may need an internet connection to fetch uncached model or voice assets. Generated files appear in `output/`, for example `scripts/intro.txt` produces `output/intro.wav`.
+The repository includes a `scripts/` directory with example inputs, and it is the default input directory. For a first run, Kokoro may need an internet connection to fetch uncached model or voice assets. Generated files appear in `output/`, for example `scripts/craving.txt` produces `output/craving.wav`.
 
 The output directory defaults to `output/` inside the repository.
 
@@ -72,7 +72,7 @@ This is the next paragraph of the narration.
 Useful options include `--voice`, `--speed`, `--pause` (milliseconds), `--language`, `--scripts-dir`, and `--output-dir`. For example:
 
 ```sh
-python main.py --scripts-dir scripts --voice bm_fable --speed 0.9 --pause 450
+python main.py --voice bm_fable --speed 0.9 --pause 450
 ```
 
 ## Script Formatting
@@ -105,7 +105,7 @@ Defaults are defined in `config.py`:
 | `DEFAULT_PAUSE_MS` | `450` ms | `--pause` |
 | `DEFAULT_LANGUAGE_CODE` | `a` | `--language` |
 | `DEFAULT_OUTPUT_DIR` | `output/` in the repository | `--output-dir` |
-| `DEFAULT_SCRIPTS_DIR` | `scripts/` next to the repository | `--scripts-dir` |
+| `DEFAULT_SCRIPTS_DIR` | `scripts/` in the repository | `--scripts-dir` |
 
 Change these constants in `config.py` to update the defaults. CLI options override the applicable voice, speed, pause, and directory settings for a run.
 

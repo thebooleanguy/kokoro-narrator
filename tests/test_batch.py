@@ -101,6 +101,12 @@ class BatchProcessingTests(unittest.TestCase):
         self.assertEqual(main.run_batch(self.args), 0)
         self.assertTrue(self.output_dir.is_dir())
 
+    def test_cli_defaults_to_repository_scripts_directory(self):
+        with patch.object(sys, "argv", ["main.py"]):
+            args = main.parse_args()
+
+        self.assertEqual(args.scripts_dir, Path(main.__file__).resolve().parent / "scripts")
+
 
 if __name__ == "__main__":
     unittest.main()
